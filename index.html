@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+body{
+    background: #b0c9ef;
+    color:#333;
+}
+
+
+header{
+    background: #1f2937;
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    font-size:24px;
+}
+
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+section{
+    background:white;
+    width:400px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+section h2{
+    margin-bottom:20px;
+    color:#1f2937;
+}
+
+
+input{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+
+p{
+    margin-top:15px;
+    font-weight:bold;
+    color:#16a34a;
+}
+</style>
+<body>
+    <section id="rotas">
+        <h1>Calculo de rotas</h2>
+        <h2>Em distancia escreva em km</h1>
+        <input type="text" id="rota1" placeholder="nome da rota1">
+        <input type="number" id="distancia1" placeholder="distancia1 valor">
+        <input type="text" id="rota2" placeholder="nome rota2">
+        <input type="number" id="distancia2" placeholder="distancia2 valor">
+        <input type="text" id="rota3" placeholder="nome rota3">
+        <input type="number" id="distancia3" placeholder="distancia3 valor">
+        <input type="text" id="vmedia" placeholder="velocidademedia">
+        <button onclick="calcularRotas()">calcular</button>
+        <p id="resultadoDeRotas"></p>
+    </section>
+
+    <script>
+   function calcularRotas() {
+    let rota1 = document.getElementById("rota1").value;
+    let distancia1 = parseFloat(document.getElementById("distancia1").value);
+
+    let rota2 = document.getElementById("rota2").value;
+    let distancia2 = parseFloat(document.getElementById("distancia2").value);
+
+    let rota3 = document.getElementById("rota3").value;
+    let distancia3 = parseFloat(document.getElementById("distancia3").value);
+
+    let velocidadeMedia = parseFloat(document.getElementById("vmedia").value);
+
+    let tempo1 = distancia1 / velocidadeMedia;
+    let tempo2 = distancia2 / velocidadeMedia;
+    let tempo3 = distancia3 / velocidadeMedia;
+
+    let menorTempo = tempo1;
+    let melhorRota = rota1;
+
+    if (tempo2 < menorTempo) {
+        menorTempo = tempo2;
+        melhorRota = rota2;
+    }
+
+    if (tempo3 < menorTempo) {
+        menorTempo = tempo3;
+        melhorRota = rota3;
+    }
+
+    document.getElementById("resultadoDeRotas").innerHTML =
+        "Melhor rota: " + melhorRota +
+        "<br>Tempo estimado: " + menorTempo.toFixed(2) + " horas";
+}
+    </script>
+</body>
+</html>
+</body>
+</html>
